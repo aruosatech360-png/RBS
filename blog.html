@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Beauty Edit | Ruthie's Beauty Store Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-amber-50 font-sans text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="Logo.png" alt="Ruthie's Beauty Store" class="h-12 w-auto object-contain">
+                    <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-pink-400">Ruthie's Beauty Store</span>
+                </a>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="index.html" class="text-sm font-medium text-gray-500 hover:text-pink-600 transition">Home</a>
+                    <a href="store.html" class="text-sm font-medium text-gray-500 hover:text-pink-600 transition">Shop</a>
+                    <a href="about.html" class="text-sm font-medium text-gray-500 hover:text-pink-600 transition">About</a>
+                </div>
+                <a href="index.html" class="text-sm font-medium text-gray-500 hover:text-pink-600 transition flex items-center gap-1 md:hidden">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-pink-900 text-white py-12 md:py-20 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-600 to-pink-800 opacity-90"></div>
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6">The Beauty Edit</h1>
+            <p class="text-xl text-pink-100 max-w-2xl mx-auto">
+                Tips, trends, and tales from the world of beauty. Discover your next glow-up secret here.
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <div class="max-w-7xl mx-auto px-4 py-12 md:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Article 1 -->
+            <article class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition group cursor-pointer">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://source.unsplash.com/600x400/?makeup,brushes" alt="Makeup Brushes" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-xs text-pink-600 font-bold uppercase mb-3">
+                        <span>Makeup Tips</span>
+                        <span>•</span>
+                        <span>Oct 24, 2023</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-pink-600 transition">The Ultimate Guide to Cleaning Your Brushes</h2>
+                    <p class="text-gray-600 mb-4 line-clamp-3">
+                        Dirty brushes can lead to breakouts and patchy application. Learn the professional way to keep your tools pristine and extend their lifespan with simple household items.
+                    </p>
+                    <span class="inline-flex items-center gap-1 text-pink-600 font-bold hover:gap-2 transition-all">
+                        Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </span>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition group cursor-pointer">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://source.unsplash.com/600x400/?skincare,face" alt="Skincare Routine" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-xs text-pink-600 font-bold uppercase mb-3">
+                        <span>Skincare</span>
+                        <span>•</span>
+                        <span>Oct 20, 2023</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-pink-600 transition">Why Hydration is Your Skin's Best Friend</h2>
+                    <p class="text-gray-600 mb-4 line-clamp-3">
+                        Drinking water isn't enough. Discover the difference between dry and dehydrated skin, and find out which ingredients (hello, Hyaluronic Acid!) are essential for that dewy glow.
+                    </p>
+                    <span class="inline-flex items-center gap-1 text-pink-600 font-bold hover:gap-2 transition-all">
+                        Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </span>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition group cursor-pointer">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://source.unsplash.com/600x400/?lipgloss,smile" alt="Lip Gloss" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-2 text-xs text-pink-600 font-bold uppercase mb-3">
+                        <span>Trends</span>
+                        <span>•</span>
+                        <span>Oct 15, 2023</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-pink-600 transition">Gloss is Back: The 90s Revival</h2>
+                    <p class="text-gray-600 mb-4 line-clamp-3">
+                        Matte lips had their moment, but high-shine gloss is taking over again. We explore how the modern gloss formula has evolved to be non-sticky and super nourishing.
+                    </p>
+                    <span class="inline-flex items-center gap-1 text-pink-600 font-bold hover:gap-2 transition-all">
+                        Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <section class="bg-pink-50 py-16 border-t border-pink-100">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Join the Inner Circle</h2>
+            <p class="text-gray-600 mb-8">Get the latest beauty tips, trends, and exclusive offers delivered straight to your inbox.</p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" class="flex-1 p-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-pink-500 outline-none bg-white">
+                <button class="bg-pink-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-pink-700 transition shadow-lg shadow-pink-200">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-600 text-white py-12 text-center">
+        <p class="text-white/80">&copy; 2023 Ruthie's Beauty Store. Connecting Business. Unifying Commerce.</p>
+        <div class="mt-4 flex items-center justify-center gap-2 text-sm text-white/80">
+            <span>Developed by</span>
+            <a href="https://github.com/aruosatech360-png" target="_blank" class="flex items-center gap-1 font-semibold text-gray-300 hover:text-pink-400 transition">
+                <img src="Aruosa Tech Icon.png" alt="Aruosa Tech" class="w-5 h-5">
+                Aruosa Tech
+            </a>
+        </div>
+    </footer>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

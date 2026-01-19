@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | Ruthie's Beauty Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-amber-50 font-sans text-gray-900">
+    <!-- Navbar (Simplified) -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="Logo.png" alt="Ruthie's Beauty Store" class="h-12 w-auto object-contain">
+                    <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-pink-400">Ruthie's Beauty Store</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm font-medium text-gray-600 hidden md:block">Welcome, User</span>
+                    <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center text-pink-600 font-bold">JD</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 lg:py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar -->
+            <aside class="w-full lg:w-64 shrink-0">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <nav class="flex flex-col">
+                        <a href="#" class="flex items-center gap-3 px-6 py-4 bg-pink-50 text-pink-600 border-l-4 border-pink-600 font-medium">
+                            <i data-lucide="package"></i> My Orders
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-6 py-4 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+                            <i data-lucide="user"></i> Profile Details
+                        </a>
+                        <a href="#" class="flex items-center gap-3 px-6 py-4 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition">
+                            <i data-lucide="map-pin"></i> Addresses
+                        </a>
+                        <hr class="border-gray-100 my-2">
+                        <a href="index.html" class="flex items-center gap-3 px-6 py-4 text-red-500 hover:bg-red-50 transition">
+                            <i data-lucide="log-out"></i> Logout
+                        </a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1">
+                <h1 class="text-2xl font-bold mb-6">Order History</h1>
+                
+                <!-- Orders Container (Populated by JS) -->
+                <div id="orders-container" class="space-y-6">
+                    <!-- Orders will be injected here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-12">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-400">
+                        <i data-lucide="shopping-bag"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900">No orders yet</h3>
+                    <a href="store.html" class="text-pink-600 font-bold hover:underline">Start Shopping</a>
+                </div>
+            </main>
+        </div>
+    </div>
+    <footer class="bg-pink-600 text-white py-12 text-center mt-12">
+        <p class="text-white/80">&copy; 2023 Ruthie's Beauty Store. Connecting Business. Unifying Commerce.</p>
+        <div class="mt-4 flex items-center justify-center gap-2 text-sm text-white/80">
+            <span>Developed by</span>
+            <a href="https://github.com/aruosatech360-png" target="_blank" class="flex items-center gap-1 font-semibold text-gray-300 hover:text-pink-400 transition">
+                <img src="Aruosa Tech Icon.png" alt="Aruosa Tech" class="w-5 h-5">
+                Aruosa Tech
+            </a>
+        </div>
+    </footer>
+    <script>
+        lucide.createIcons();
+
+        // --- Logic to handle Empty State vs Order History ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // BACKEND DEV: Replace this localStorage fetch with an API call to get user orders
+            const orders = JSON.parse(localStorage.getItem('rbs-orders')) || [];
+            
+            const container = document.getElementById('orders-container');
+            const emptyState = document.getElementById('empty-state');
+
+            if (orders.length === 0) {
+                emptyState.classList.remove('hidden');
+                container.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                container.classList.remove('hidden');
+                
+                // Render Orders
+                container.innerHTML = orders.map(order => `
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="p-6 border-b border-gray-100 flex flex-wrap gap-4 justify-between items-center bg-gray-50/50">
+                            <div class="flex gap-6">
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase font-bold">Order Placed</p>
+                                    <p class="text-sm font-medium">${order.date || 'Just now'}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase font-bold">Total</p>
+                                    <p class="text-sm font-medium">₦${order.total.toLocaleString()}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 uppercase font-bold">Order #</p>
+                                    <p class="text-sm font-medium">${order.id}</p>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-700">
+                                    <span class="w-2 h-2 rounded-full bg-yellow-500"></span> Processing
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600">Items: ${order.items.map(i => i.name).join(', ')}</p>
+                            <div class="mt-4">
+                                <button class="text-sm text-pink-600 font-medium hover:underline">View Order Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>

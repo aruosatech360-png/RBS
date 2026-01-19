@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace | Ruthie's Beauty Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-amber-50 font-sans text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <img src="Logo.png" alt="Ruthie's Beauty Store" class="h-12 w-auto object-contain">
+                        <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-600 to-pink-400">Ruthie's Beauty Store</span>
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <a href="cart.html" class="relative p-2 text-gray-600 hover:text-pink-600 hover:bg-gray-100 rounded-full transition">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 p-4 space-y-4">
+        <a href="index.html" class="block text-gray-700 font-medium">Home</a>
+        <a href="store.html" class="block text-gray-700 font-medium">Store</a>
+        <a href="about.html" class="block text-gray-700 font-medium">About Us</a>
+        <a href="contact.html" class="block text-gray-700 font-medium">Contact</a>
+        <a href="login.html" class="block text-pink-600 font-bold">Login / Account</a>
+    </div>
+
+    <!-- Main Store Layout -->
+    <div class="max-w-7xl mx-auto px-4 py-8 lg:py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-64 shrink-0 space-y-8">
+                <!-- Search -->
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Search products..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none transition">
+                    <i data-lucide="search" class="absolute left-3 top-3.5 text-gray-400 w-5 h-5"></i>
+                </div>
+
+                <!-- Categories -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                    <h3 class="font-bold text-lg mb-4">Categories</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="category-filter w-5 h-5 rounded border-gray-300 text-pink-600 focus:ring-pink-500" value="Lip Gloss">
+                            <span class="text-gray-600 group-hover:text-pink-600 transition">Lip Gloss</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="category-filter w-5 h-5 rounded border-gray-300 text-pink-600 focus:ring-pink-500" value="Lashes">
+                            <span class="text-gray-600 group-hover:text-pink-600 transition">Lashes</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="category-filter w-5 h-5 rounded border-gray-300 text-pink-600 focus:ring-pink-500" value="Nails">
+                            <span class="text-gray-600 group-hover:text-pink-600 transition">Nails</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="category-filter w-5 h-5 rounded border-gray-300 text-pink-600 focus:ring-pink-500" value="Makeup">
+                            <span class="text-gray-600 group-hover:text-pink-600 transition">Makeup</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="category-filter w-5 h-5 rounded border-gray-300 text-pink-600 focus:ring-pink-500" value="Skincare">
+                            <span class="text-gray-600 group-hover:text-pink-600 transition">Skincare</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="category-filter w-5 h-5 rounded border-gray-300 text-pink-600 focus:ring-pink-500" value="Accessories">
+                            <span class="text-gray-600 group-hover:text-pink-600 transition">Accessories</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Platform filters removed (shop platform is shown on product card) -->
+            </aside>
+
+            <!-- Product Grid Area -->
+            <main class="flex-1">
+                <div class="flex justify-between items-center mb-6">
+                    <h1 class="text-2xl font-bold text-gray-900">All Products</h1>
+                    <span id="result-count" class="text-gray-500 text-sm">Showing all items</span>
+                </div>
+
+                <!-- Grid Container -->
+                <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Products will be injected here by JS -->
+                </div>
+
+                <!-- Pagination Placeholder -->
+                <div class="mt-12 flex justify-center gap-2">
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50">Previous</button>
+                    <button class="px-4 py-2 bg-pink-600 text-white rounded-lg">1</button>
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">2</button>
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">3</button>
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">Next</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[100] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 md:p-6">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[95vh] overflow-y-auto relative shadow-2xl flex flex-col md:flex-row">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 p-2 bg-gray-100 hover:bg-red-100 hover:text-red-600 rounded-full transition">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="md:w-1/2 p-4 bg-white">
+                <div class="sticky top-0">
+                    <div class="relative aspect-square rounded-lg overflow-hidden border border-gray-200 mb-4 group">
+                        <div id="modal-slider-track" class="flex h-full w-full transition-transform duration-500 ease-out">
+                            <!-- Images injected via JS -->
+                        </div>
+                        <button onclick="changeSlide(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition text-gray-800">
+                            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                        </button>
+                        <button onclick="changeSlide(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition text-gray-800">
+                            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-2">
+                        <button onclick="setSlide(0)" id="thumb-btn-0" class="w-16 h-16 border-2 border-pink-600 rounded-lg p-1 cursor-pointer overflow-hidden transition focus:outline-none shrink-0">
+                            <img id="thumb-img-0" src="https://source.unsplash.com/200x200/?lipstick" alt="Thumbnail lip gloss" class="w-full h-full object-cover rounded-md">
+                        </button>
+                        <button onclick="setSlide(1)" id="thumb-btn-1" class="w-16 h-16 border-2 border-transparent rounded-lg p-1 cursor-pointer overflow-hidden transition focus:outline-none hover:border-pink-300 shrink-0">
+                            <img id="thumb-img-1" src="https://source.unsplash.com/200x200/?lashes" alt="Thumbnail lashes" class="w-full h-full object-cover rounded-md">
+                        </button>
+                        <button onclick="setSlide(2)" id="thumb-btn-2" class="w-16 h-16 border-2 border-transparent rounded-lg p-1 cursor-pointer overflow-hidden transition focus:outline-none hover:border-pink-300 shrink-0">
+                            <img id="thumb-img-2" src="https://source.unsplash.com/200x200/?manicure,nails" alt="Thumbnail nails" class="w-full h-full object-cover rounded-md">
+                        </button>
+                        <button onclick="setSlide(3)" id="thumb-btn-3" class="w-16 h-16 border-2 border-transparent rounded-lg p-1 cursor-pointer overflow-hidden transition focus:outline-none hover:border-pink-300 shrink-0">
+                            <img id="thumb-img-3" src="https://source.unsplash.com/200x200/?makeup" alt="Thumbnail makeup" class="w-full h-full object-cover rounded-md">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 p-6 overflow-y-auto">
+                <div class="mb-2">
+                    <span id="modal-category" class="text-sm text-gray-500 bg-gray-100 px-2 py-1 rounded">Category</span>
+                </div>
+                
+                <h2 id="modal-title" class="text-3xl font-bold text-gray-900 leading-tight mb-4">Product Title</h2>
+                
+                <div class="mb-6">
+                    <span id="modal-price" class="text-3xl font-bold text-pink-600">₦0</span>
+                </div>
+
+                <div class="prose prose-sm text-gray-600 mb-8">
+                    <h3 class="text-sm font-bold text-gray-900 uppercase mb-2">Description</h3>
+                    <p id="modal-desc">No description available.</p>
+                </div>
+
+                <div id="modal-color-section" class="hidden"></div>
+
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 mb-8">
+                    <h3 class="text-sm font-bold text-gray-900 uppercase mb-3">Seller Contact</h3>
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-8 h-8 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </div>
+                        <span id="modal-phone" class="font-medium text-gray-900">--</span>
+                    </div>
+                </div>
+
+                <button onclick="modalAddToCart()" class="w-full bg-pink-600 hover:bg-pink-700 text-white py-4 rounded-xl shadow-lg shadow-pink-200 flex items-center justify-center gap-3 font-bold text-lg transition">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar (Copied from Index for functionality) -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white z-[110] shadow-2xl transform translate-x-full transition-transform duration-300">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold">Your Cart</h2>
+                <button onclick="toggleCart()"><i data-lucide="x-circle"></i></button>
+            </div>
+            <div id="cart-items" class="flex-grow overflow-y-auto space-y-4">
+                <p class="text-gray-400 text-center py-10">Your cart is empty</p>
+            </div>
+            <div class="border-t pt-6 mt-6">
+                <div class="flex justify-between text-xl font-bold mb-6">
+                    <span>Total</span>
+                    <span id="cart-total">₦0</span>
+                </div>
+                <button onclick="clearCart()" class="w-full mb-3 bg-red-50 text-red-500 py-3 rounded-xl font-bold hover:bg-red-100 transition flex items-center justify-center gap-2">
+                    <i data-lucide="trash"></i> Clear Cart
+                </button>
+                <a href="checkout.html" class="w-full bg-green-500 text-white py-4 rounded-xl font-bold hover:bg-green-600 transition flex items-center justify-center gap-2">
+                    Proceed to Checkout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-pink-600 text-white py-12 text-center mt-12">
+        <p class="text-white/80">&copy; 2023 Ruthie's Beauty Store. Connecting Business. Unifying Commerce.</p>
+        <div class="mt-4 flex items-center justify-center gap-2 text-sm text-white/80">
+            <span>Developed by</span>
+            <a href="https://github.com/aruosatech360-png" target="_blank" class="flex items-center gap-1 font-semibold text-gray-300 hover:text-pink-400 transition">
+                <img src="Aruosa Tech Icon.png" alt="Aruosa Tech" class="w-5 h-5">
+                Aruosa Tech
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // --- Render Logic ---
+        const grid = document.getElementById('product-grid');
+        const searchInput = document.getElementById('search-input');
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const resultCount = document.getElementById('result-count');
+
+        function renderProducts(items) {
+            grid.innerHTML = items.map(item => {
+                return `
+                <div class="bg-white rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all border border-gray-100 group">
+                    <div class="relative overflow-hidden rounded-xl mb-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded backdrop-blur-sm">
+                            ${item.platform}
+                        </div>
+                        <button onclick="openModal(${item.id})" class="absolute bottom-2 right-2 bg-white/90 p-2 rounded-lg opacity-0 group-hover:opacity-100 transition">
+                            <i data-lucide="maximize-2" class="w-5 h-5 text-pink-600"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-lg">${item.name}</h3>
+                    <p class="text-sm text-gray-500 mb-2">${item.category}</p>
+                    <div class="flex justify-between items-center mt-3">
+                        <span class="text-xl font-bold text-pink-600">₦${item.price.toLocaleString()}</span>
+                        <button onclick="addToCart(${item.id})" class="bg-gray-900 text-white p-2 rounded-lg hover:bg-pink-600 transition">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `
+            }).join('');
+            
+            resultCount.innerText = `Showing ${items.length} items`;
+            lucide.createIcons();
+        }
+
+        // --- Filter Logic ---
+        function filterProducts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            // Get checked categories
+            const checkedCategories = Array.from(categoryFilters)
+                .filter(cb => cb.checked)
+                .map(cb => cb.value);
+
+            const filtered = products.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(searchTerm)
+                    || item.category.toLowerCase().includes(searchTerm)
+                    || item.platform.toLowerCase().includes(searchTerm);
+                const matchesCategory = checkedCategories.length === 0 || checkedCategories.includes(item.category);
+                return matchesSearch && matchesCategory;
+            });
+
+            renderProducts(filtered);
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', filterProducts);
+        categoryFilters.forEach(cb => cb.addEventListener('change', filterProducts));
+
+        // Check URL Params for Search and Category
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('search');
+        const category = urlParams.get('category');
+        
+        if(query) {
+            searchInput.value = query;
+        }
+        
+        // If category is in URL, check that category checkbox
+        if(category) {
+            categoryFilters.forEach(cb => {
+                if(cb.value === category) {
+                    cb.checked = true;
+                }
+            });
+        }
+        
+        // Initial Render (Trigger filter to account for URL params)
+        filterProducts();
+        
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('translate-x-full');
+        }
+
+        // Listen for cart updates to refresh sidebar
+        window.addEventListener('cartUpdated', () => {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            
+            if(cart.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-10">Your cart is empty</p>';
+                totalEl.innerText = '₦0';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, index) => {
+                total += parseInt(item.price);
+                const colorText = item.color ? ` (${item.color})` : '';
+                return `
+                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                        <div>
+                            <p class="font-bold">${item.name}${colorText}</p>
+                            <p class="text-sm text-blue-600">₦${item.price.toLocaleString()}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-400 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                `;
+            }).join('');
+            totalEl.innerText = `₦${total.toLocaleString()}`;
+            lucide.createIcons();
+        });
+        
+        // Trigger initial render
+        window.dispatchEvent(new Event('cartUpdated'));
+    </script>
+</body>
+</html>
